@@ -2,6 +2,7 @@
 # Pirâmides populacionais para o Brasil, UFs e municípios, 1980 a 2025.
 #
 library(shiny)
+library(bslib)
 library(dplyr)
 source("funcoes.R")
 
@@ -11,20 +12,18 @@ listamun <- read.csv2("dados/tb_municip.csv") |>
          mun_nome = as.factor(nomepad)) |> 
   select(munic_res, mun_nome) |> 
   ufbr2()
-  # merge(ufbr())
   
 # Define UI for application that draws uma pirâmide populacional
 ui <- fluidPage(
+  theme = bs_theme(version = 5, bootswatch = "simplex"),
 
 # Application title
    # titlePanel("A transição demográfica brasileira"),
 h3("Pirâmides populacionais brasileiras"),
-strong("Desenha pirâmides populacionais para o Brasil, Distritos Federais e Municípios para anos selecionados de 1980 a 2025."),
+strong("Desenha pirâmides populacionais para o Brasil, Distritos Federais e Municípios para os anos de 1980 a 2025."),
 br(),
 em("Fonte de dados:"), "arquivos .DBF com a população brasileira disponibilizados pelo DATASUS (em",
-a("Acesso à informação >> Serviços >> Transferência de arquivos >> Base populacional", href="http://www2.datasus.gov.br/DATASUS/index.php?area=0901&item=1&acao=35&pad=31655"),
-"ou ",
-a("aqui", href="http://datasus.saude.gov.br/informacoes-de-saude/servicos2/transferencia-de-arquivos"),  
+a("Acesso à informação >> Serviços >> Transferência de arquivos >> Base populacional", href = "https://datasus.saude.gov.br/transferencia-de-arquivos/"),  
 ").",
 br(),
 
