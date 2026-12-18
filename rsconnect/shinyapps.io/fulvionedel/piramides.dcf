@@ -5,7 +5,7 @@ account: fulvionedel
 server: shinyapps.io
 hostUrl: https://api.shinyapps.io/v1
 appId: 18212160
-bundleId: 12708803
+bundleId: 12718099
 url: https://fulvionedel.shinyapps.io/piramides/
 version: 1
 asMultiple: FALSE
